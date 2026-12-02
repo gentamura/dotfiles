@@ -179,13 +179,12 @@ This repository supports both Codex and Claude workflows:
 | Agent entrypoint | Shared agent operating index | `AGENTS.md` |
 | Shared skills | Reusable procedures for both Codex and Claude | `skills/` |
 | Claude rules | Always-on coding constraints | `.claude/rules/` |
-| Claude agents | Role-based delegation profiles | `.claude/agents/` |
 | Claude commands | Slash-command workflow templates | `.claude/commands/` |
 
 Notes:
 - `install_link.sh` links `~/.claude/skills` to repo `skills/`.
 - `install_link.sh` keeps `~/.codex/skills/.system` and links each shared skill directory from repo `skills/` into `~/.codex/skills/`.
-- `install_link.sh` symlinks Claude config items (`CLAUDE.md`, `README.md`, `rules/`, `agents/`, `commands/`) into `~/.claude/` without replacing the whole `~/.claude` runtime directory.
+- `install_link.sh` symlinks Claude config items (`CLAUDE.md`, `README.md`, `rules/`, `commands/`) into `~/.claude/` without replacing the whole `~/.claude` runtime directory.
 
 See [.claude/CLAUDE.md](.claude/CLAUDE.md), [AGENTS.md](AGENTS.md) and [.claude/README.md](.claude/README.md) for details.
 
@@ -253,7 +252,6 @@ dotfiles/
 │   ├── CLAUDE.md         # Operating model for Claude
 │   ├── README.md         # Human documentation
 │   ├── rules/            # Coding standards
-│   ├── agents/           # Role-based agents
 │   ├── commands/         # Slash commands
 ├── .config/              # Application configurations
 ├── .gitconfig_shared     # Shared Git settings (included from ~/.gitconfig)
