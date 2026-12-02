@@ -30,5 +30,5 @@ After any file changes, always run:
 ## Language
 
 - **Code, comments, README, docs, commit messages**: English
-- **GitHub Issues / PR descriptions / PR review comments / Project items**: Japanese (default)
+- **GitHub Issues / PR descriptions / PR review comments / Project items**: Japanese (default); English in public repositories
 - **Conversations with the user**: Japanese when requested
