@@ -1,56 +1,21 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Global guidance for Claude Code across all repositories.
 
-## Claude Code Operating Model
+## Workflow: pstack
 
-This repository follows a structured Claude Code setup with four conceptual layers:
+Software and web application development follows the [pstack](https://github.com/cursor/plugins/tree/main/pstack) plugin (`pstack@cursor-plugins`).
 
-| Layer    | Purpose                                          | Location             |
-|----------|--------------------------------------------------|----------------------|
-| Rules    | Always-on constraints and safety rails           | `.claude/rules/`     |
-| Skills   | Reusable procedures for recurring tasks          | `skills/`            |
-| Agents   | Role-based delegation (FE, BE, Infra, QA, Lead)  | `.claude/agents/`    |
-| Commands | Explicit entry points to trigger workflows       | `.claude/commands/`  |
+- Use `/pstack:poteto-mode` for any non-trivial engineering task; it routes to the right playbook and skills.
+- Delegate with `subagent_type: "pstack:poteto-agent"`.
+- `principle-never-block-on-the-human` takes precedence over asking for confirmation: proceed, present the result, and let the user course-correct afterwards. This includes actions that are hard to reverse.
 
-### Design Principles
-
-- **Commands** are the primary UI for humans to invoke workflows
-- **Skills** encode repeatable execution logic (procedures, checklists)
-- **Agents** own responsibility boundaries and domain expertise
-- **Rules** prevent footguns and enforce quality standards
-
-### Dotfiles Strategy
-
-- Public dotfiles contain generic, reusable templates only
-- Private overlays (CLAUDE.local.md) contain environment-specific data
-- Repo-local CLAUDE.md defines project-specific truth
-
-### Plan Mode and ADR Integration
-
-When in Plan Mode, suggest creating an ADR (`/adr`) if any of these conditions apply:
-
-- Multiple viable technical approaches exist
-- The decision affects project-wide architecture
-- The choice is difficult to reverse later
-- Future developers will ask "why this approach?"
-
-Workflow: Plan Mode (how to implement) → ADR (why this approach) → Implementation
-
-### Plan and ADR Storage
-
-Save implementation plans and ADRs in the **project repository**, not in global dotfiles:
-
-- Plans: `docs/plans/YYYY-MM-DD-<feature-name>.md`
-- ADRs: `docs/adr/NNNN-<title>.md`
-
-When exiting Plan Mode, save the approved plan so sub-agents can reference it during parallel implementation.
+This file and `rules/` only hold environment facts and personal preferences that pstack does not cover. Project-specific truth lives in each repository's CLAUDE.md / AGENTS.md.
 
 ## Development Practices
 
 - All files must end with an actual newline character
 - Use `rg` (ripgrep) instead of `grep` whenever possible
-- Use `psql` directly instead of Drizzle Studio for database checks
 - Check documentation using Context7 MCP server (`mcp__context7__query-docs`) before implementing frameworks/libraries
 - Never start the development server in background using `&`
 
@@ -64,7 +29,6 @@ After any file changes, always run:
 
 ## Language
 
-- Keep all repository documentation, comments, and text in English
-- Answers and conversations may be in Japanese when requested
-
-Refer to `.claude/` for detailed rules, agents, skills, and commands.
+- **Code, comments, README, docs, commit messages**: English
+- **GitHub Issues / PR descriptions / PR review comments / Project items**: Japanese (default); English in public repositories
+- **Conversations with the user**: Japanese when requested
