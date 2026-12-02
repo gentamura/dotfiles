@@ -9,7 +9,6 @@
 ## Tools
 
 - Use `rg` (ripgrep) instead of `grep` whenever possible
-- Use `psql` directly for database access
 - Check documentation via [Context7 MCP server](https://github.com/upstash/context7) before implementing frameworks/libraries
 
 ## Development Server
@@ -23,4 +22,3 @@
 
 - Follow existing conventions before introducing new patterns
 - Keep documentation, comments, and text in English
-- Coordinate schema changes via Drizzle migrations
